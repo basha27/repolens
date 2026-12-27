@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: repolens-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: REPOLENS_ENV
+        value: production
+      - key: REPOLENS_DATABASE_URL
+        fromDatabase:
+          name: repolens-db
+          property: connectionString
+      - key: REPOLENS_CORS_ORIGINS
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+
+databases:
+  - name: repolens-db
+    plan: free
+    databaseName: repolens
+    user: repolens

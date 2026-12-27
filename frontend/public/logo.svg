@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" fill="none">
+  <rect x="2" y="2" width="52" height="52" rx="12" fill="#11151D" stroke="#2B3342" stroke-width="2"/>
+  <path d="M10 28C14.6 19.4 20.8 15 28 15C35.2 15 41.4 19.4 46 28C41.4 36.6 35.2 41 28 41C20.8 41 14.6 36.6 10 28Z" stroke="#8B5CF6" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="28" cy="28" r="8.5" stroke="#22D3EE" stroke-width="2.2"/>
+  <path d="M25.2 25.2L22.4 28L25.2 30.8" stroke="#F3F4F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30.8 25.2L33.6 28L30.8 30.8" stroke="#F3F4F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="28" cy="28" r="1.5" fill="#8B5CF6"/>
+  <text x="68" y="36" fill="#F3F4F6" font-family="Geist, Inter, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.03em">RepoLens</text>
+</svg>

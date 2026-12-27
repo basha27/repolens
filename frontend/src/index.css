@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0B0D12;
+  --color-bg-secondary: #11151D;
+  --color-bg-card: #171C27;
+  --color-bg-elevated: #202735;
+  --color-accent-primary: #8B5CF6;
+  --color-accent-secondary: #22D3EE;
+  --color-status-success: #34D399;
+  --color-status-warning: #FBBF24;
+  --color-status-error: #F87171;
+  --color-text-primary: #F3F4F6;
+  --color-text-secondary: #A1A1AA;
+  --color-border-subtle: #2B3342;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Geist", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0B0D12;
+    color: #F3F4F6;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Subtle technical grid backdrop for landing hero */
+.repolens-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(43, 51, 66, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 51, 66, 0.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0);
+  }
+}
+
+.repolens-ambient-drift {
+  animation: subtleFloat 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .repolens-ambient-drift {
+    animation: none;
+  }
+}
