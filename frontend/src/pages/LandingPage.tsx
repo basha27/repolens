@@ -17,7 +17,7 @@ import {
   TestTube2,
 } from 'lucide-react';
 import { RepoInput } from '../components/RepoInput';
-import { ScoreRing } from '../components/ScoreRing';
+import { getScoreColor, ScoreRing } from '../components/ScoreRing';
 import { useToast } from '../components/Toast';
 import { ApiError, startScan } from '../lib/api';
 import { SAMPLE_REPORT } from '../lib/sampleData';
@@ -119,28 +119,28 @@ export function LandingPage() {
       transition={{ duration: 0.25 }}
     >
       {/* HERO */}
-      <section id="product" className="relative overflow-hidden border-b border-[#2B3342]/70">
-        <div className="repolens-grid-bg absolute inset-0 opacity-60 pointer-events-none" />
+      <section id="product" className="relative overflow-hidden border-b border-[#2B3D54]">
+        <div className="repolens-grid-bg absolute inset-0 opacity-55 pointer-events-none" />
         <div
           aria-hidden="true"
-          className="repolens-ambient-drift pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#8B5CF6]/10 blur-3xl"
+          className="repolens-ambient-drift pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#5B82A6]/12 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#2B3342] bg-[#171C27] px-3 py-1 text-xs text-[#A1A1AA]">
-                <Eye className="w-3.5 h-3.5 text-[#8B5CF6]" />
-                <span>Open-Source Repository Intelligence</span>
-                <span className="text-[#2B3342]">•</span>
-                <span className="font-mono text-[#22D3EE]">26 rules</span>
+              <div className="inline-flex items-center gap-2 rounded border border-[#D6CEBC]/35 bg-[#131E2C] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#B4B9C2] shadow-[inset_0_1px_0_rgba(214,206,188,0.12)]">
+                <Eye className="w-3.5 h-3.5 text-[#D6CEBC]" />
+                <span>Repository Intelligence</span>
+                <span className="text-[#2B3D54]">|</span>
+                <span className="text-[#5B82A6] tabular-nums">26 Calibrated Rules</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#F3F4F6] leading-[1.12]">
-                Your Repository. <span className="text-[#8B5CF6]">Under the Lens.</span>
+              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#EFECE4] leading-[1.12]">
+                Your Repository. <span className="text-[#D6CEBC]">Under the Lens.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#A1A1AA] leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-[#B4B9C2] leading-relaxed max-w-2xl">
                 Discover what makes your GitHub repository professional, maintainable, and ready for
                 contributors. Analyze documentation, testing, structure, collaboration, and
                 engineering practices in seconds.
@@ -152,31 +152,31 @@ export function LandingPage() {
                 <div className="flex flex-wrap items-center gap-4 pt-1">
                   <Link
                     to="/sample-report"
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#2B3342] bg-[#171C27] px-4 py-2 text-sm font-medium text-[#F3F4F6] hover:bg-[#202735] hover:border-[#8B5CF6]/50 transition-colors"
+                    className="platinum-outline inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] transition-colors"
                   >
-                    <Sparkles className="w-4 h-4 text-[#22D3EE]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#D6CEBC]" />
                     View Sample Report
                   </Link>
-                  <span className="text-xs text-[#A1A1AA]">
-                    Public repositories. Transparent checks. Actionable recommendations.
+                  <span className="font-mono text-[11px] text-[#788290]">
+                    Public repositories · Transparent checks · Actionable recommendations
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Hero Example Visualization */}
+            {/* Hero Example Chronometer Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-[#2B3342] bg-[#171C27] p-6 shadow-2xl">
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#2B3342]">
+              <div className="chronometer-card rounded-2xl p-6 shadow-2xl">
+                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#2B3D54]">
                   <div className="min-w-0">
-                    <div className="font-mono text-xs text-[#22D3EE]">
+                    <div className="font-mono text-xs text-[#EFECE4]">
                       {SAMPLE_REPORT.repository.full_name}
                     </div>
-                    <div className="text-xs text-[#A1A1AA] mt-0.5">
+                    <div className="font-mono text-[11px] text-[#788290] mt-0.5 tabular-nums">
                       TypeScript · branch: main · 68 files
                     </div>
                   </div>
-                  <span className="rounded-full border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#FBBF24] shrink-0">
+                  <span className="rounded border border-[#C5A059]/45 bg-[#C5A059]/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C5A059] shrink-0">
                     Sample Preview
                   </span>
                 </div>
@@ -186,29 +186,24 @@ export function LandingPage() {
                     score={SAMPLE_REPORT.overall_score}
                     grade={SAMPLE_REPORT.grade}
                     label={SAMPLE_REPORT.health_label}
-                    size={136}
-                    strokeWidth={8}
+                    size={156}
+                    strokeWidth={5}
                   />
                   <div className="flex-1 w-full space-y-2.5">
                     {SAMPLE_REPORT.categories.map((cat) => (
                       <div key={cat.category} className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-[#F3F4F6]/90 truncate pr-2">{cat.label}</span>
-                          <span className="font-mono text-[#A1A1AA]">
+                          <span className="text-[#B4B9C2] truncate pr-2">{cat.label}</span>
+                          <span className="font-mono text-[#D6CEBC] tabular-nums">
                             {cat.score !== null ? `${cat.score.toFixed(0)}%` : 'N/A'}
                           </span>
                         </div>
-                        <div className="h-1.5 w-full rounded-full bg-[#202735] overflow-hidden">
+                        <div className="h-1.5 w-full rounded-full bg-[#1A283A] overflow-hidden border border-[#2B3D54]/60">
                           <div
                             className="h-full rounded-full"
                             style={{
                               width: `${cat.score ?? 0}%`,
-                              backgroundColor:
-                                (cat.score ?? 0) >= 80
-                                  ? '#34D399'
-                                  : (cat.score ?? 0) >= 65
-                                    ? '#22D3EE'
-                                    : '#FBBF24',
+                              backgroundColor: getScoreColor(cat.score),
                             }}
                           />
                         </div>
@@ -217,13 +212,15 @@ export function LandingPage() {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#2B3342] flex items-center justify-between text-xs text-[#A1A1AA]">
-                  <span className="font-mono">Illustrative sample data</span>
+                <div className="pt-3 border-t border-[#2B3D54] flex items-center justify-between text-xs text-[#788290]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em]">
+                    Illustrative sample data
+                  </span>
                   <Link
                     to="/sample-report"
-                    className="inline-flex items-center gap-1 text-[#8B5CF6] hover:text-[#A78BFA] font-medium"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#D6CEBC] hover:text-[#EFECE4] font-medium"
                   >
-                    Inspect full sample
+                    Inspect sample
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -236,13 +233,13 @@ export function LandingPage() {
       {/* FEATURES */}
       <section id="features" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3 mb-12">
-          <div className="font-mono text-xs uppercase tracking-wider text-[#8B5CF6]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#D6CEBC]">
             Capabilities
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#F3F4F6]">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#EFECE4]">
             Evidence-based checks across six engineering pillars
           </h2>
-          <p className="text-sm sm:text-base text-[#A1A1AA]">
+          <p className="text-sm sm:text-base text-[#B4B9C2]">
             RepoLens evaluates measurable repository practices using language-aware static rules—without
             cloning untrusted code or executing setup scripts.
           </p>
@@ -254,13 +251,13 @@ export function LandingPage() {
             return (
               <div
                 key={feature.title}
-                className="group rounded-xl border border-[#2B3342] bg-[#171C27] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8B5CF6]/55 hover:bg-[#1B2230]"
+                className="chronometer-card group rounded-xl p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6CEBC]/50 hover:bg-[#1A283A]/75"
               >
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#2B3342] bg-[#11151D] text-[#8B5CF6] group-hover:border-[#8B5CF6]/40 group-hover:text-[#22D3EE] transition-colors">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D6CEBC]/30 bg-[#0F1722] text-[#D6CEBC] group-hover:border-[#D6CEBC]/60 group-hover:text-[#EFECE4] transition-colors">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-[#F3F4F6]">{feature.title}</h3>
-                <p className="mt-2 text-sm text-[#A1A1AA] leading-relaxed">
+                <h3 className="mt-4 text-base font-semibold text-[#EFECE4]">{feature.title}</h3>
+                <p className="mt-2 text-sm text-[#B4B9C2] leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -270,14 +267,14 @@ export function LandingPage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section id="how-it-works" className="border-y border-[#2B3342]/70 bg-[#11151D]/70">
+      <section id="how-it-works" className="border-y border-[#2B3D54] bg-[#0F1722]/80">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3 mb-12">
-            <div className="font-mono text-xs uppercase tracking-wider text-[#22D3EE]">
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B82A6]">
               Workflow
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#F3F4F6]">How RepoLens works</h2>
-            <p className="text-sm sm:text-base text-[#A1A1AA]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#EFECE4]">How RepoLens works</h2>
+            <p className="text-sm sm:text-base text-[#B4B9C2]">
               No GitHub API tokens or setup required for public repositories.
             </p>
           </div>
@@ -286,13 +283,13 @@ export function LandingPage() {
             {STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-xl border border-[#2B3342] bg-[#171C27] p-6 space-y-3"
+                className="chronometer-card rounded-xl p-6 space-y-3"
               >
-                <span className="inline-block font-mono text-xs font-semibold text-[#8B5CF6] rounded bg-[#8B5CF6]/10 border border-[#8B5CF6]/30 px-2.5 py-1">
+                <span className="inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D6CEBC] rounded border border-[#D6CEBC]/35 bg-[#1A283A] px-2.5 py-1 tabular-nums">
                   STEP {item.step}
                 </span>
-                <h3 className="text-lg font-semibold text-[#F3F4F6]">{item.title}</h3>
-                <p className="text-sm text-[#A1A1AA] leading-relaxed">{item.description}</p>
+                <h3 className="text-lg font-semibold text-[#EFECE4]">{item.title}</h3>
+                <p className="text-sm text-[#B4B9C2] leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
@@ -301,16 +298,16 @@ export function LandingPage() {
 
       {/* SAMPLE REPORT CALLOUT */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#2B3342] bg-[#171C27] p-6 sm:p-8 lg:p-10">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#2B3342]">
+        <div className="chronometer-card rounded-2xl p-6 sm:p-8 lg:p-10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#2B3D54]">
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-3 py-0.5 font-mono text-xs text-[#FBBF24]">
+              <span className="inline-flex items-center gap-1.5 rounded border border-[#C5A059]/45 bg-[#C5A059]/10 px-3 py-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#C5A059]">
                 Sample Data · Illustrative Example
               </span>
-              <h2 className="text-2xl font-bold text-[#F3F4F6]">
+              <h2 className="text-2xl font-bold text-[#EFECE4]">
                 See what a RepoLens health report looks like
               </h2>
-              <p className="text-sm text-[#A1A1AA] max-w-2xl">
+              <p className="text-sm text-[#B4B9C2] max-w-2xl">
                 Below is a sample report built from mock repository data so you can explore check
                 evidence, scoring transparency, and prioritized recommendations before scanning your
                 own repo.
@@ -318,7 +315,7 @@ export function LandingPage() {
             </div>
             <Link
               to="/sample-report"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#202735] border border-[#2B3342] px-5 py-2.5 text-sm font-medium text-[#F3F4F6] hover:border-[#8B5CF6] transition-colors shrink-0"
+              className="platinum-outline inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-mono text-xs uppercase tracking-[0.1em] transition-colors shrink-0"
             >
               Open Full Sample Report
               <ArrowRight className="w-4 h-4" />
@@ -329,16 +326,16 @@ export function LandingPage() {
             {SAMPLE_REPORT.recommendations.slice(0, 3).map((rec) => (
               <div
                 key={rec.rule_id}
-                className="rounded-xl border border-[#2B3342] bg-[#11151D] p-4 space-y-2"
+                className="rounded-xl border border-[#2B3D54] bg-[#0F1722] p-4 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-[#8B5CF6]">{rec.rule_id}</span>
-                  <span className="font-mono text-[11px] uppercase text-[#FBBF24]">
+                  <span className="font-mono text-xs text-[#D6CEBC]">{rec.rule_id}</span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#C5A059]">
                     {rec.priority} priority
                   </span>
                 </div>
-                <h3 className="text-sm font-semibold text-[#F3F4F6]">{rec.title}</h3>
-                <p className="text-xs text-[#A1A1AA] leading-relaxed">{rec.suggested_fix}</p>
+                <h3 className="text-sm font-semibold text-[#EFECE4]">{rec.title}</h3>
+                <p className="text-xs text-[#B4B9C2] leading-relaxed">{rec.suggested_fix}</p>
               </div>
             ))}
           </div>
@@ -349,32 +346,32 @@ export function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-5">
-            <div className="font-mono text-xs uppercase tracking-wider text-[#34D399]">
-              Built for Developers & Maintainers
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6E9E8B]">
+              Built for Developers &amp; Maintainers
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#F3F4F6]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#EFECE4]">
               Turn good code into a repository people trust
             </h2>
             <ul className="space-y-3 pt-1">
               {BENEFITS.map((benefit) => (
-                <li key={benefit} className="flex items-start gap-3 text-sm text-[#A1A1AA]">
-                  <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
+                <li key={benefit} className="flex items-start gap-3 text-sm text-[#B4B9C2]">
+                  <CheckCircle2 className="w-4 h-4 text-[#6E9E8B] shrink-0 mt-0.5" />
                   <span>{benefit}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-5 rounded-xl border border-[#2B3342] bg-[#11151D] p-6 space-y-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#F3F4F6]">
-              <Terminal className="w-4 h-4 text-[#22D3EE]" />
-              Also available via REST API & CLI
+          <div className="lg:col-span-5 chronometer-card rounded-xl p-6 space-y-4">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] font-semibold text-[#EFECE4]">
+              <Terminal className="w-4 h-4 text-[#D6CEBC]" />
+              Also available via REST API &amp; CLI
             </div>
-            <p className="text-xs text-[#A1A1AA] leading-relaxed">
+            <p className="text-xs text-[#B4B9C2] leading-relaxed">
               Automate repository health reviews locally or in CI using the included Python CLI and
               versioned REST API.
             </p>
-            <pre className="rounded-lg border border-[#2B3342] bg-[#0B0D12] p-3.5 text-xs font-mono text-[#F3F4F6] overflow-x-auto">
+            <pre className="rounded-lg border border-[#2B3D54] bg-[#0A1018] p-3.5 text-xs font-mono text-[#EFECE4] overflow-x-auto">
               <code>{`# Analyze from your terminal
 repolens analyze https://github.com/owner/repo
 
@@ -383,16 +380,16 @@ repolens analyze https://github.com/owner/repo \\
   --format html --output report.html`}</code>
             </pre>
             <div className="flex items-center justify-between text-xs pt-1">
-              <span className="inline-flex items-center gap-1.5 text-[#A1A1AA]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#34D399]" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#788290]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#6E9E8B]" />
                 Read-only · Zero code execution
               </span>
               <Link
                 to="/docs#cli"
-                className="inline-flex items-center gap-1 text-[#22D3EE] hover:underline"
+                className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#5B82A6] hover:text-[#D6CEBC]"
               >
                 <FileCode2 className="w-3.5 h-3.5" />
-                CLI & API Docs
+                CLI &amp; API Docs
               </Link>
             </div>
           </div>

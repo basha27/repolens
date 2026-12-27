@@ -59,7 +59,6 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
   const [error, setError] = useState<string | null>(null);
   const [rescanning, setRescanning] = useState(false);
 
-  // Filters
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [severityFilter, setSeverityFilter] = useState<string>('all');
@@ -150,7 +149,7 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `repolens-sample-report.json`;
+    a.download = 'repolens-sample-report.json';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -160,19 +159,19 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
   if (error || !report) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-4">
-        <AlertCircle className="w-10 h-10 text-[#F87171] mx-auto" />
-        <h1 className="text-2xl font-bold text-[#F3F4F6]">Report unavailable</h1>
-        <p className="text-sm text-[#A1A1AA]">{error || 'The requested report was not found.'}</p>
+        <AlertCircle className="w-10 h-10 text-[#B86B5E] mx-auto" />
+        <h1 className="text-2xl font-bold text-[#EFECE4]">Report unavailable</h1>
+        <p className="text-sm text-[#B4B9C2]">{error || 'The requested report was not found.'}</p>
         <div className="flex justify-center gap-3 pt-2">
           <Link
             to="/"
-            className="rounded-lg bg-[#8B5CF6] px-4 py-2 text-sm font-medium text-white hover:bg-[#7C3AED]"
+            className="platinum-cta rounded-lg px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.1em]"
           >
             Analyze Another Repository
           </Link>
           <Link
             to="/history"
-            className="rounded-lg border border-[#2B3342] bg-[#171C27] px-4 py-2 text-sm font-medium text-[#F3F4F6] hover:bg-[#202735]"
+            className="platinum-outline rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-[0.1em]"
           >
             View History
           </Link>
@@ -183,7 +182,9 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
 
   const repo = report.repository;
   const chartData = report.categories.map((c) => ({
-    name: c.label.replace('Security & Dependency Hygiene', 'Security & Deps').replace('Collaboration Readiness', 'Collaboration'),
+    name: c.label
+      .replace('Security & Dependency Hygiene', 'Security & Deps')
+      .replace('Collaboration Readiness', 'Collaboration'),
     score: c.score ?? 0,
     rawScore: c.score,
     weight: c.weight,
@@ -198,17 +199,17 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
     >
       {/* Sample data banner */}
       {report.is_sample && (
-        <div className="rounded-xl border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <div className="flex items-center gap-2 text-[#FBBF24]">
+        <div className="rounded-xl border border-[#C5A059]/45 bg-[#C5A059]/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+          <div className="flex items-center gap-2 text-[#C5A059]">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>
-              <strong>Sample Report:</strong> This view displays illustrative sample data—not a live
-              GitHub scan.
+              <strong className="font-mono uppercase tracking-[0.06em]">Sample Report:</strong> This
+              view displays illustrative sample data—not a live GitHub scan.
             </span>
           </div>
           <Link
             to="/#analyze"
-            className="rounded-md bg-[#FBBF24] px-3 py-1 text-xs font-semibold text-[#0B0D12] hover:bg-[#F59E0B]"
+            className="platinum-cta rounded-md px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em]"
           >
             Scan a Real Repository
           </Link>
@@ -216,47 +217,47 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
       )}
 
       {/* Report Header */}
-      <div className="rounded-2xl border border-[#2B3342] bg-[#171C27] p-6 space-y-5">
+      <div className="chronometer-card rounded-2xl p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
           <div className="space-y-2 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#2B3342] bg-[#11151D] px-2.5 py-0.5 font-mono text-xs text-[#A1A1AA]">
-                <Globe className="w-3 h-3 text-[#22D3EE]" />
+              <span className="inline-flex items-center gap-1 rounded border border-[#2B3D54] bg-[#0F1722] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#B4B9C2]">
+                <Globe className="w-3 h-3 text-[#5B82A6]" />
                 {repo.visibility}
               </span>
               {repo.primary_language && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 px-2.5 py-0.5 font-mono text-xs text-[#8B5CF6]">
+                <span className="inline-flex items-center gap-1 rounded border border-[#D6CEBC]/35 bg-[#1A283A] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#D6CEBC]">
                   <Code2 className="w-3 h-3" />
                   {repo.primary_language}
                 </span>
               )}
               {repo.default_branch && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#2B3342] bg-[#11151D] px-2.5 py-0.5 font-mono text-xs text-[#A1A1AA]">
-                  <GitBranch className="w-3 h-3" />
+                <span className="inline-flex items-center gap-1 rounded border border-[#2B3D54] bg-[#0F1722] px-2.5 py-0.5 font-mono text-[11px] text-[#B4B9C2]">
+                  <GitBranch className="w-3 h-3 text-[#788290]" />
                   {repo.default_branch}
                 </span>
               )}
               {repo.archived && (
-                <span className="rounded-full border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2.5 py-0.5 font-mono text-xs text-[#FBBF24]">
+                <span className="rounded border border-[#C5A059]/45 bg-[#C5A059]/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#C5A059]">
                   Archived
                 </span>
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#F3F4F6] break-words">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#EFECE4] break-words">
               {repo.full_name}
             </h1>
 
-            <p className="text-sm text-[#A1A1AA] max-w-3xl leading-relaxed">
+            <p className="text-sm text-[#B4B9C2] max-w-3xl leading-relaxed">
               {repo.description || 'No repository description set on GitHub.'}
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs text-[#A1A1AA] font-mono">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs text-[#788290] font-mono tabular-nums">
               <a
                 href={repo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[#22D3EE] hover:underline break-all"
+                className="inline-flex items-center gap-1 text-[#5B82A6] hover:text-[#D6CEBC] hover:underline break-all"
               >
                 {repo.url}
                 <ExternalLink className="w-3 h-3 shrink-0" />
@@ -269,8 +270,8 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
                 <span>Updated {new Date(repo.updated_at).toLocaleDateString()}</span>
               )}
               {typeof repo.stars === 'number' && (
-                <span className="inline-flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5 text-[#FBBF24]" />
+                <span className="inline-flex items-center gap-1 text-[#B4B9C2]">
+                  <Star className="w-3.5 h-3.5 text-[#C5A059]" />
                   {repo.stars.toLocaleString()}
                 </span>
               )}
@@ -285,9 +286,9 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
                 type="button"
                 onClick={handleRescan}
                 disabled={rescanning}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B5CF6] px-3.5 py-2 text-xs sm:text-sm font-medium text-white hover:bg-[#7C3AED] disabled:opacity-50 transition-colors cursor-pointer"
+                className="platinum-cta inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50 transition-colors cursor-pointer"
               >
-                <RefreshCw className={`w-4 h-4 ${rescanning ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${rescanning ? 'animate-spin' : ''}`} />
                 Rescan
               </button>
             )}
@@ -296,9 +297,9 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
               <button
                 type="button"
                 onClick={handleSampleJsonDownload}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B3342] bg-[#11151D] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#F3F4F6] hover:bg-[#202735] cursor-pointer"
+                className="platinum-outline inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] cursor-pointer"
               >
-                <FileJson className="w-4 h-4 text-[#22D3EE]" />
+                <FileJson className="w-3.5 h-3.5 text-[#5B82A6]" />
                 Download JSON
               </button>
             ) : (
@@ -306,17 +307,17 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
                 <a
                   href={getReportJsonDownloadUrl(report.scan_id)}
                   download
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B3342] bg-[#11151D] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#F3F4F6] hover:bg-[#202735] transition-colors"
+                  className="platinum-outline inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors"
                 >
-                  <FileJson className="w-4 h-4 text-[#22D3EE]" />
+                  <FileJson className="w-3.5 h-3.5 text-[#5B82A6]" />
                   Download JSON
                 </a>
                 <a
                   href={getReportHtmlDownloadUrl(report.scan_id)}
                   download
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B3342] bg-[#11151D] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#F3F4F6] hover:bg-[#202735] transition-colors"
+                  className="platinum-outline inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors"
                 >
-                  <FileCode className="w-4 h-4 text-[#34D399]" />
+                  <FileCode className="w-3.5 h-3.5 text-[#6E9E8B]" />
                   Export HTML
                 </a>
               </>
@@ -325,23 +326,23 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B3342] bg-[#11151D] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#F3F4F6] hover:bg-[#202735] transition-colors cursor-pointer"
+              className="platinum-outline inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer"
             >
-              <Share2 className="w-4 h-4 text-[#A1A1AA]" />
+              <Share2 className="w-3.5 h-3.5 text-[#D6CEBC]" />
               Share Report
             </button>
           </div>
         </div>
       </div>
 
-      {/* Overall Score + Category Chart */}
+      {/* Overall Chronometer Dial + Category Chart */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 rounded-2xl border border-[#2B3342] bg-[#171C27] p-6 flex flex-col items-center justify-between text-center space-y-4">
+        <div className="lg:col-span-5 chronometer-card rounded-2xl p-6 flex flex-col items-center justify-between text-center space-y-4">
           <div className="space-y-1">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#A1A1AA]">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D6CEBC]">
               Overall Health Score
             </h2>
-            <p className="font-mono text-xs text-[#A1A1AA]">
+            <p className="font-mono text-[11px] text-[#788290] tabular-nums">
               Scanner v{report.scanner_version} · Rubric v{report.rubric_version}
             </p>
           </div>
@@ -352,20 +353,20 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
             label={report.health_label}
           />
 
-          <p className="text-sm text-[#F3F4F6]/90 leading-relaxed max-w-sm">
+          <p className="text-sm text-[#B4B9C2] leading-relaxed max-w-sm">
             {report.score_explanation}
           </p>
 
-          <div className="w-full rounded-lg border border-[#2B3342] bg-[#11151D] p-3 text-left text-xs text-[#A1A1AA] flex items-start gap-2">
-            <Info className="w-4 h-4 text-[#8B5CF6] shrink-0 mt-0.5" />
+          <div className="w-full rounded-lg border border-[#2B3D54] bg-[#0F1722] p-3 text-left text-xs text-[#788290] flex items-start gap-2">
+            <Info className="w-4 h-4 text-[#5B82A6] shrink-0 mt-0.5" />
             <span>{report.disclaimer}</span>
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-2xl border border-[#2B3342] bg-[#171C27] p-6 flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-7 chronometer-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
           <div>
-            <h2 className="text-base font-semibold text-[#F3F4F6]">Category Score Distribution</h2>
-            <p className="text-xs text-[#A1A1AA] mt-0.5">
+            <h2 className="text-base font-semibold text-[#EFECE4]">Category Score Distribution</h2>
+            <p className="text-xs text-[#788290] mt-0.5">
               Each category is scored 0–100 across evaluated checks and weighted toward the overall
               score.
             </p>
@@ -378,39 +379,43 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
                 layout="vertical"
                 margin={{ top: 4, right: 24, left: 10, bottom: 4 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#2B3342" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2B3D54" horizontal={false} />
                 <XAxis
                   type="number"
                   domain={[0, 100]}
-                  tick={{ fill: '#A1A1AA', fontSize: 11 }}
-                  axisLine={{ stroke: '#2B3342' }}
+                  tick={{ fill: '#788290', fontSize: 11 }}
+                  axisLine={{ stroke: '#2B3D54' }}
                   tickLine={false}
                 />
                 <YAxis
                   type="category"
                   dataKey="name"
                   width={126}
-                  tick={{ fill: '#F3F4F6', fontSize: 12 }}
-                  axisLine={{ stroke: '#2B3342' }}
+                  tick={{ fill: '#EFECE4', fontSize: 12 }}
+                  axisLine={{ stroke: '#2B3D54' }}
                   tickLine={false}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(139, 92, 246, 0.08)' }}
+                  cursor={{ fill: 'rgba(91, 130, 166, 0.12)' }}
                   contentStyle={{
-                    backgroundColor: '#11151D',
-                    borderColor: '#2B3342',
+                    backgroundColor: '#0F1722',
+                    borderColor: '#2B3D54',
                     borderRadius: '8px',
-                    color: '#F3F4F6',
+                    color: '#EFECE4',
                     fontSize: '12px',
                   }}
-                  formatter={(value: number, _name: string, props: { payload?: { rawScore?: number | null; weight?: number } }) => [
+                  formatter={(
+                    value: number,
+                    _name: string,
+                    props: { payload?: { rawScore?: number | null; weight?: number } }
+                  ) => [
                     props.payload?.rawScore === null
                       ? 'Not Evaluated'
                       : `${Number(value).toFixed(1)} / 100 (weight ${props.payload?.weight}%)`,
                     'Score',
                   ]}
                 />
-                <Bar dataKey="score" radius={[0, 6, 6, 0]} barSize={20}>
+                <Bar dataKey="score" radius={[0, 4, 4, 0]} barSize={18}>
                   {chartData.map((entry, idx) => (
                     <Cell key={idx} fill={getScoreColor(entry.rawScore)} />
                   ))}
@@ -420,9 +425,11 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
           </div>
 
           {report.limitations.length > 0 && (
-            <div className="rounded-lg border border-[#FBBF24]/30 bg-[#FBBF24]/8 p-3 text-xs text-[#F3F4F6]/90 space-y-1">
-              <div className="font-semibold text-[#FBBF24]">Scan Limitations</div>
-              <ul className="list-disc pl-4 space-y-0.5 text-[#A1A1AA]">
+            <div className="rounded-lg border border-[#C5A059]/35 bg-[#C5A059]/8 p-3 text-xs text-[#EFECE4]/90 space-y-1">
+              <div className="font-mono text-[11px] uppercase tracking-[0.1em] font-semibold text-[#C5A059]">
+                Scan Limitations
+              </div>
+              <ul className="list-disc pl-4 space-y-0.5 text-[#B4B9C2]">
                 {report.limitations.map((lim, i) => (
                   <li key={i}>{lim}</li>
                 ))}
@@ -434,13 +441,11 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
 
       {/* Category Breakdown Cards */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-xl font-bold text-[#F3F4F6]">Category Breakdown</h2>
-            <p className="text-xs text-[#A1A1AA] mt-0.5">
-              Click any category to expand its individual check findings and evidence.
-            </p>
-          </div>
+        <div>
+          <h2 className="text-xl font-bold text-[#EFECE4]">Category Breakdown</h2>
+          <p className="text-xs text-[#788290] mt-0.5">
+            Click any category to expand its individual check findings and evidence.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
@@ -456,19 +461,17 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
 
       {/* Prioritized Recommendations */}
       <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-xl font-bold text-[#F3F4F6]">
-              Prioritized Recommendations ({report.recommendations.length})
-            </h2>
-            <p className="text-xs text-[#A1A1AA] mt-0.5">
-              Ordered by priority (High → Medium → Low) and potential score impact.
-            </p>
-          </div>
+        <div>
+          <h2 className="text-xl font-bold text-[#EFECE4] tabular-nums">
+            Prioritized Recommendations ({report.recommendations.length})
+          </h2>
+          <p className="text-xs text-[#788290] mt-0.5">
+            Ordered by priority (High → Medium → Low) and potential score impact.
+          </p>
         </div>
 
         {report.recommendations.length === 0 ? (
-          <div className="rounded-xl border border-[#34D399]/30 bg-[#34D399]/5 p-6 text-sm text-[#34D399]">
+          <div className="rounded-xl border border-[#6E9E8B]/40 bg-[#6E9E8B]/10 p-6 text-sm text-[#6E9E8B]">
             All evaluated checks passed under the current RepoLens rubric—no open recommendations.
           </div>
         ) : (
@@ -488,29 +491,29 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
       <section className="space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-[#F3F4F6]">
+            <h2 className="text-xl font-bold text-[#EFECE4] tabular-nums">
               All Check Results ({filteredFindings.length} / {report.findings.length})
             </h2>
-            <p className="text-xs text-[#A1A1AA] mt-0.5">
+            <p className="text-xs text-[#788290] mt-0.5">
               Filter by status, category, or severity to inspect exact evidence for each rule.
             </p>
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-[#A1A1AA] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#788290] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search rule ID or text..."
               aria-label="Search check results"
-              className="w-full rounded-lg border border-[#2B3342] bg-[#11151D] pl-9 pr-3 py-2 text-sm text-[#F3F4F6] placeholder-[#A1A1AA]/60 focus:border-[#8B5CF6] focus:outline-none"
+              className="w-full rounded-lg border border-[#2B3D54] bg-[#0F1722] pl-9 pr-3 py-2 text-sm text-[#EFECE4] placeholder-[#788290] focus:border-[#D6CEBC]/65 focus:outline-none"
             />
           </div>
         </div>
 
-        {/* Filter bar */}
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#2B3342] bg-[#171C27] p-3.5">
+        {/* Filter bar — brushed platinum tabs */}
+        <div className="chronometer-card flex flex-wrap items-center gap-3 rounded-xl p-3.5">
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by status">
             {[
               { id: 'all', label: 'All' },
@@ -523,10 +526,10 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
                 key={st.id}
                 type="button"
                 onClick={() => setStatusFilter(st.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                className={`rounded-md px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.09em] font-medium transition-colors cursor-pointer ${
                   statusFilter === st.id
-                    ? 'bg-[#8B5CF6] text-white'
-                    : 'bg-[#11151D] text-[#A1A1AA] hover:text-[#F3F4F6] border border-[#2B3342]'
+                    ? 'platinum-cta font-semibold'
+                    : 'bg-[#0F1722] text-[#B4B9C2] hover:text-[#EFECE4] border border-[#2B3D54] hover:border-[#D6CEBC]/40'
                 }`}
               >
                 {st.label}
@@ -539,7 +542,7 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
               aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="rounded-lg border border-[#2B3342] bg-[#11151D] px-3 py-1.5 text-xs text-[#F3F4F6] focus:border-[#8B5CF6] focus:outline-none"
+              className="rounded-md border border-[#2B3D54] bg-[#0F1722] px-3 py-1.5 font-mono text-xs text-[#EFECE4] focus:border-[#D6CEBC]/65 focus:outline-none"
             >
               <option value="all">All Categories</option>
               {report.categories.map((c) => (
@@ -553,7 +556,7 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
               aria-label="Filter by severity"
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value)}
-              className="rounded-lg border border-[#2B3342] bg-[#11151D] px-3 py-1.5 text-xs text-[#F3F4F6] focus:border-[#8B5CF6] focus:outline-none"
+              className="rounded-md border border-[#2B3D54] bg-[#0F1722] px-3 py-1.5 font-mono text-xs text-[#EFECE4] focus:border-[#D6CEBC]/65 focus:outline-none"
             >
               <option value="all">All Severities</option>
               <option value="high">High Severity</option>
@@ -564,7 +567,7 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
         </div>
 
         {filteredFindings.length === 0 ? (
-          <div className="rounded-xl border border-[#2B3342] bg-[#171C27] p-8 text-center text-sm text-[#A1A1AA]">
+          <div className="chronometer-card rounded-xl p-8 text-center text-sm text-[#B4B9C2]">
             No checks match your active filters.
           </div>
         ) : (
@@ -578,15 +581,15 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
 
       {/* Bottom export bar */}
       {!report.is_sample && (
-        <div className="rounded-xl border border-[#2B3342] bg-[#11151D] p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#A1A1AA]">
-          <span className="font-mono">
+        <div className="rounded-xl border border-[#2B3D54] bg-[#0F1722] p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#788290]">
+          <span className="font-mono tabular-nums">
             Scan ID: {report.scan_id} · Duration: {report.duration_ms ?? 0}ms
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4 font-mono uppercase tracking-[0.08em]">
             <a
               href={getReportJsonDownloadUrl(report.scan_id)}
               download
-              className="inline-flex items-center gap-1 text-[#22D3EE] hover:underline"
+              className="inline-flex items-center gap-1 text-[#5B82A6] hover:text-[#D6CEBC]"
             >
               <Download className="w-3.5 h-3.5" />
               JSON Report
@@ -594,10 +597,10 @@ export function ReportPage({ isSample = false }: ReportPageProps) {
             <a
               href={getReportHtmlDownloadUrl(report.scan_id)}
               download
-              className="inline-flex items-center gap-1 text-[#34D399] hover:underline"
+              className="inline-flex items-center gap-1 text-[#6E9E8B] hover:text-[#D6CEBC]"
             >
               <Download className="w-3.5 h-3.5" />
-              Printable HTML Report
+              Printable HTML
             </a>
           </div>
         </div>

@@ -15,7 +15,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <ToastProvider>
         <BrowserRouter>
-          <div className="min-h-screen flex flex-col bg-[#0B0D12] text-[#F3F4F6]">
+          <div className="min-h-screen flex flex-col bg-[#0A1018] text-[#EFECE4]">
             <Header />
             <main className="flex-1">
               <Routes>

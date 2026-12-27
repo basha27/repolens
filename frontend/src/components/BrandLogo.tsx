@@ -16,34 +16,43 @@ export function BrandLogo({ size = 30, showWordmark = true, className = '' }: Br
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect width="64" height="64" rx="14" fill="#11151D" />
-        <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#2B3342" strokeWidth="2" />
+        <rect width="64" height="64" rx="14" fill="#0F1722" />
+        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.75" stroke="#2B3D54" strokeWidth="1.5" />
+        <circle
+          cx="32"
+          cy="32"
+          r="24"
+          stroke="#D6CEBC"
+          strokeOpacity="0.28"
+          strokeWidth="1"
+          strokeDasharray="1.5 3.5"
+        />
         <path
-          d="M10 32C15.5 21.5 23.2 16 32 16C40.8 16 48.5 21.5 54 32C48.5 42.5 40.8 48 32 48C23.2 48 15.5 42.5 10 32Z"
-          stroke="#8B5CF6"
-          strokeWidth="3.2"
+          d="M10.5 32C15.8 22 23.4 16.5 32 16.5C40.6 16.5 48.2 22 53.5 32C48.2 42 40.6 47.5 32 47.5C23.4 47.5 15.8 42 10.5 32Z"
+          stroke="#D6CEBC"
+          strokeWidth="2.4"
           strokeLinejoin="round"
         />
-        <circle cx="32" cy="32" r="10.5" stroke="#22D3EE" strokeWidth="2.5" strokeOpacity="0.9" />
+        <circle cx="32" cy="32" r="10.2" stroke="#5B82A6" strokeWidth="2.2" />
         <path
           d="M28.5 28.5L25 32L28.5 35.5"
-          stroke="#F3F4F6"
-          strokeWidth="2.4"
+          stroke="#EFECE4"
+          strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M35.5 28.5L39 32L35.5 35.5"
-          stroke="#F3F4F6"
-          strokeWidth="2.4"
+          stroke="#EFECE4"
+          strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="32" cy="32" r="1.8" fill="#8B5CF6" />
+        <circle cx="32" cy="32" r="1.6" fill="#D6CEBC" />
       </svg>
       {showWordmark && (
-        <span className="font-semibold text-lg tracking-tight text-[#F3F4F6]">
-          Repo<span className="text-[#8B5CF6]">Lens</span>
+        <span className="font-semibold text-lg tracking-tight text-[#EFECE4]">
+          Repo<span className="text-[#D6CEBC]">Lens</span>
         </span>
       )}
     </span>

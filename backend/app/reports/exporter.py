@@ -14,24 +14,24 @@ def export_report_json(report: ReportResponse) -> str:
 
 def _score_color(score: float | None) -> str:
     if score is None:
-        return "#A1A1AA"
+        return "#606B78"
     if score >= 80:
-        return "#34D399"
+        return "#6E9E8B"
     if score >= 65:
-        return "#22D3EE"
+        return "#5B82A6"
     if score >= 50:
-        return "#FBBF24"
-    return "#F87171"
+        return "#C5A059"
+    return "#B86B5E"
 
 
 def _status_badge(status: str) -> tuple[str, str]:
     mapping = {
-        "passed": ("Passed", "#34D399"),
-        "warning": ("Warning", "#FBBF24"),
-        "failed": ("Failed", "#F87171"),
-        "not_evaluated": ("Not Evaluated", "#A1A1AA"),
+        "passed": ("Passed", "#6E9E8B"),
+        "warning": ("Warning", "#C5A059"),
+        "failed": ("Failed", "#B86B5E"),
+        "not_evaluated": ("Not Evaluated", "#606B78"),
     }
-    return mapping.get(status, (status, "#A1A1AA"))
+    return mapping.get(status, (status, "#606B78"))
 
 
 def export_report_html(report: ReportResponse) -> str:
@@ -75,11 +75,11 @@ def export_report_html(report: ReportResponse) -> str:
     recs_html = []
     for rec in report.recommendations:
         prio_color = (
-            "#F87171"
+            "#B86B5E"
             if rec.priority == "high"
-            else "#FBBF24"
+            else "#C5A059"
             if rec.priority == "medium"
-            else "#22D3EE"
+            else "#5B82A6"
         )
         evidence_list = "".join(f"<li>{sanitize_html_text(ev)}</li>" for ev in rec.evidence)
         recs_html.append(
@@ -131,13 +131,16 @@ def export_report_html(report: ReportResponse) -> str:
   <title>RepoLens Report — {full_name}</title>
   <style>
     :root {{
-      --bg: #0B0D12;
-      --bg2: #11151D;
-      --card: #171C27;
-      --border: #2B3342;
-      --text: #F3F4F6;
-      --muted: #A1A1AA;
-      --accent: #8B5CF6;
+      --bg: #0A1018;
+      --bg2: #0F1722;
+      --card: #131E2C;
+      --elevated: #1A283A;
+      --border: #2B3D54;
+      --text: #EFECE4;
+      --muted: #B4B9C2;
+      --meta: #788290;
+      --platinum: #D6CEBC;
+      --sapphire: #5B82A6;
     }}
     * {{ box-sizing: border-box; }}
     body {{
@@ -153,23 +156,25 @@ def export_report_html(report: ReportResponse) -> str:
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
       gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
     }}
-    .brand {{ font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8B5CF6; font-weight: 600; }}
+    .brand {{ font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--platinum); font-weight: 600; }}
     h1 {{ margin: 6px 0 8px; font-size: 28px; }}
     h2 {{ margin: 32px 0 14px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }}
     h3 {{ margin: 8px 0; font-size: 16px; }}
-    a {{ color: #22D3EE; text-decoration: none; }}
-    .mono {{ font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }}
+    a {{ color: var(--sapphire); text-decoration: none; }}
+    .mono {{ font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }}
     .muted {{ color: var(--muted); }}
     .small {{ font-size: 13px; }}
-    .meta-row {{ display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 10px; }}
+    .meta-row {{ display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--meta); margin-top: 10px; }}
     .score-box {{
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 18px 24px; min-width: 220px; text-align: center;
+      box-shadow: inset 0 1px 0 rgba(214, 206, 188, 0.12);
     }}
     .score-val {{ font-size: 42px; font-weight: 700; color: {overall_color}; line-height: 1.1; }}
     .grade-pill {{
-      display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px;
-      border: 1px solid {overall_color}; color: {overall_color}; font-size: 13px; font-weight: 600;
+      display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 6px;
+      border: 1px solid rgba(214, 206, 188, 0.4); color: {overall_color}; font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;
     }}
     .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }}
     .card {{
@@ -178,30 +183,31 @@ def export_report_html(report: ReportResponse) -> str:
     .cat-header {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }}
     .cat-title {{ font-weight: 600; font-size: 15px; }}
     .cat-score {{ font-weight: 700; font-size: 16px; }}
-    .bar-track {{ height: 6px; background: #202735; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }}
+    .bar-track {{ height: 6px; background: var(--elevated); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }}
     .bar-fill {{ height: 100%; border-radius: 999px; }}
-    .cat-meta {{ display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); }}
+    .cat-meta {{ display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--meta); }}
     .badge {{
-      display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border);
-      font-size: 11px; font-weight: 600; white-space: nowrap;
+      display: inline-block; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border);
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.08em; font-weight: 600; white-space: nowrap;
     }}
     .rec-card {{ margin-bottom: 12px; }}
     .rec-header {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }}
     .evidence {{ margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }}
     .notice {{
-      background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid #8B5CF6;
+      background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--platinum);
       border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-size: 13px; color: var(--muted);
     }}
     table {{ width: 100%; border-collapse: collapse; font-size: 13px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }}
     th, td {{ text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }}
-    th {{ background: var(--bg2); color: var(--muted); font-weight: 600; }}
-    footer {{ margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }}
+    th {{ background: var(--bg2); color: var(--meta); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }}
+    footer {{ margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--meta); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }}
     @media print {{
-      body {{ background: #FFFFFF; color: #111827; padding: 12px; }}
-      .card, .score-box, table, .notice {{ background: #FFFFFF; border-color: #D1D5DB; color: #111827; }}
-      th {{ background: #F3F4F6; color: #374151; }}
-      .muted {{ color: #4B5563; }}
-      a {{ color: #1D4ED8; }}
+      body {{ background: #F7F5EF; color: #0F1722; padding: 12px; }}
+      .card, .score-box, table, .notice {{ background: #F7F5EF; border-color: #C7C2B5; color: #0F1722; }}
+      th {{ background: #ECE8DD; color: #2B3D54; }}
+      .muted {{ color: #4A5564; }}
+      a {{ color: #365778; }}
     }}
   </style>
 </head>

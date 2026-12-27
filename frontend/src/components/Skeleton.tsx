@@ -1,5 +1,10 @@
 export function SkeletonBox({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse rounded-lg bg-[#202735] ${className}`} aria-hidden="true" />;
+  return (
+    <div
+      className={`animate-pulse rounded-lg border border-[#2B3D54]/60 bg-[#1A283A] ${className}`}
+      aria-hidden="true"
+    />
+  );
 }
 
 export function ReportSkeleton() {

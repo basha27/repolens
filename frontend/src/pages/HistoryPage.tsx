@@ -63,7 +63,6 @@ export function HistoryPage() {
     setDeletingId(scanId);
     try {
       await deleteScanRecord(scanId).catch((err) => {
-        // If already absent on server (404), still remove locally
         if (!(err instanceof ApiError && err.status === 404)) throw err;
       });
       removeFromLocalHistory(scanId);
@@ -83,7 +82,6 @@ export function HistoryPage() {
     const second = items.find((i) => i.scan_id === selected[1]);
     if (!first || !second) return;
 
-    // Order chronologically (older first -> newer second)
     const [older, newer] =
       new Date(first.scanned_at).getTime() <= new Date(second.scanned_at).getTime()
         ? [first, second]
@@ -105,12 +103,12 @@ export function HistoryPage() {
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#8B5CF6]">
-            <History className="w-3.5 h-3.5" />
-            Scan History & Comparison
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D6CEBC]">
+            <History className="w-3.5 h-3.5 text-[#5B82A6]" />
+            Scan History &amp; Comparison
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#F3F4F6]">Recent Repository Scans</h1>
-          <p className="text-sm text-[#A1A1AA]">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#EFECE4]">Recent Repository Scans</h1>
+          <p className="text-sm text-[#B4B9C2]">
             Revisit previous reports or select two completed scans to track score changes and fixed
             checks.
           </p>
@@ -121,15 +119,15 @@ export function HistoryPage() {
             <button
               type="button"
               onClick={handleCompareSelected}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#22D3EE] px-4 py-2 text-sm font-semibold text-[#0B0D12] hover:bg-[#06B6D4] transition-colors cursor-pointer"
+              className="platinum-outline inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] border-[#5B82A6] text-[#EFECE4] cursor-pointer"
             >
-              <GitCompareArrows className="w-4 h-4" />
+              <GitCompareArrows className="w-4 h-4 text-[#5B82A6]" />
               Compare Selected (2)
             </button>
           )}
           <Link
             to="/#analyze"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B5CF6] px-4 py-2 text-sm font-medium text-white hover:bg-[#7C3AED]"
+            className="platinum-cta inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.1em]"
           >
             New Scan
           </Link>
@@ -137,35 +135,34 @@ export function HistoryPage() {
       </div>
 
       {/* Privacy notice */}
-      <div className="rounded-xl border border-[#2B3342] bg-[#11151D] p-4 flex items-start gap-3 text-xs text-[#A1A1AA]">
-        <Shield className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5" />
+      <div className="rounded-xl border border-[#2B3D54] bg-[#0F1722] p-4 flex items-start gap-3 text-xs text-[#B4B9C2]">
+        <Shield className="w-4 h-4 text-[#5B82A6] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
-          <strong className="text-[#F3F4F6]">Privacy notice:</strong> RepoLens does not require user
+          <strong className="text-[#EFECE4]">Privacy notice:</strong> RepoLens does not require user
           accounts. Recent scan references are cached locally in your browser (
-          <code className="text-[#F3F4F6]/80">localStorage</code>) and completed public repository
-          reports are stored on the backend database for report retrieval and comparison. No GitHub
+          <code className="text-[#D6CEBC]">localStorage</code>) and completed public repository
+          reports are stored on the backend for report retrieval and comparison. No GitHub
           passwords, private repository data, or personal account credentials are collected. You can
           delete individual records below at any time.
         </p>
       </div>
 
-      {/* Table / Cards */}
       {loading && items.length === 0 ? (
-        <div className="rounded-xl border border-[#2B3342] bg-[#171C27] p-10 text-center text-sm text-[#A1A1AA]">
+        <div className="chronometer-card rounded-xl p-10 text-center text-sm text-[#B4B9C2]">
           Loading scan history...
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-[#2B3342] bg-[#171C27] p-12 text-center space-y-3">
-          <History className="w-8 h-8 text-[#A1A1AA] mx-auto" />
-          <h2 className="text-lg font-semibold text-[#F3F4F6]">No scans recorded yet</h2>
-          <p className="text-sm text-[#A1A1AA] max-w-md mx-auto">
+        <div className="chronometer-card rounded-xl p-12 text-center space-y-3">
+          <History className="w-8 h-8 text-[#788290] mx-auto" />
+          <h2 className="text-lg font-semibold text-[#EFECE4]">No scans recorded yet</h2>
+          <p className="text-sm text-[#B4B9C2] max-w-md mx-auto">
             Analyze a public GitHub repository to generate your first health report and start
             tracking improvements over time.
           </p>
           <div className="pt-2">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#8B5CF6] px-4 py-2 text-sm font-medium text-white hover:bg-[#7C3AED]"
+              className="platinum-cta inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.1em]"
             >
               Analyze Repository
               <ArrowRight className="w-4 h-4" />
@@ -173,10 +170,10 @@ export function HistoryPage() {
           </div>
         </div>
       ) : (
-        <div className="rounded-xl border border-[#2B3342] bg-[#171C27] overflow-hidden">
+        <div className="chronometer-card rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#2B3342] bg-[#11151D] text-xs uppercase tracking-wider text-[#A1A1AA]">
+              <thead className="border-b border-[#2B3D54] bg-[#0F1722] font-mono text-[11px] uppercase tracking-[0.12em] text-[#788290]">
                 <tr>
                   <th className="py-3.5 pl-4 pr-2 w-10">
                     <span className="sr-only">Compare</span>
@@ -189,7 +186,7 @@ export function HistoryPage() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#2B3342]/70">
+              <tbody className="divide-y divide-[#2B3D54]/70">
                 {items.map((item) => {
                   const isCompleted = item.status === 'completed';
                   const isSelected = selected.includes(item.scan_id);
@@ -197,8 +194,8 @@ export function HistoryPage() {
                   return (
                     <tr
                       key={item.scan_id}
-                      className={`transition-colors hover:bg-[#202735]/40 ${
-                        isSelected ? 'bg-[#8B5CF6]/10' : ''
+                      className={`transition-colors hover:bg-[#1A283A]/55 ${
+                        isSelected ? 'bg-[#5B82A6]/15' : ''
                       }`}
                     >
                       <td className="py-3.5 pl-4 pr-2">
@@ -208,41 +205,41 @@ export function HistoryPage() {
                           checked={isSelected}
                           onChange={() => toggleSelect(item.scan_id)}
                           aria-label={`Select ${item.full_name} scan for comparison`}
-                          className="h-4 w-4 rounded border-[#2B3342] bg-[#11151D] accent-[#8B5CF6] cursor-pointer disabled:opacity-30"
+                          className="h-4 w-4 rounded border-[#2B3D54] bg-[#0F1722] accent-[#5B82A6] cursor-pointer disabled:opacity-30"
                         />
                       </td>
                       <td className="py-3.5 px-4">
-                        <div className="font-mono font-medium text-[#F3F4F6]">
+                        <div className="font-mono font-medium text-[#EFECE4]">
                           {item.full_name}
                         </div>
-                        <div className="font-mono text-[11px] text-[#A1A1AA]">{item.scan_id}</div>
+                        <div className="font-mono text-[11px] text-[#788290]">{item.scan_id}</div>
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-xs text-[#A1A1AA] whitespace-nowrap">
+                      <td className="py-3.5 px-4 font-mono text-xs text-[#B4B9C2] whitespace-nowrap tabular-nums">
                         {new Date(item.scanned_at).toLocaleString()}
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-semibold" style={{ color }}>
+                      <td className="py-3.5 px-4 font-mono font-semibold tabular-nums" style={{ color }}>
                         {item.overall_score !== null ? `${item.overall_score.toFixed(1)}/100` : '—'}
                       </td>
                       <td className="py-3.5 px-4">
                         {item.grade ? (
                           <span
-                            className="inline-flex rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold"
-                            style={{ borderColor: `${color}55`, color }}
+                            className="inline-flex rounded border px-2.5 py-0.5 font-mono text-xs font-semibold"
+                            style={{ borderColor: `${color}66`, color }}
                           >
                             {item.grade}
                           </span>
                         ) : (
-                          <span className="text-[#A1A1AA]">—</span>
+                          <span className="text-[#788290]">—</span>
                         )}
                       </td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
+                          className={`inline-flex rounded border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] font-medium ${
                             item.status === 'completed'
-                              ? 'bg-[#34D399]/10 text-[#34D399]'
+                              ? 'border-[#6E9E8B]/40 bg-[#6E9E8B]/10 text-[#6E9E8B]'
                               : item.status === 'failed'
-                                ? 'bg-[#F87171]/10 text-[#F87171]'
-                                : 'bg-[#8B5CF6]/10 text-[#8B5CF6]'
+                                ? 'border-[#B86B5E]/40 bg-[#B86B5E]/10 text-[#B86B5E]'
+                                : 'border-[#5B82A6]/40 bg-[#5B82A6]/12 text-[#5B82A6]'
                           }`}
                         >
                           {item.status}
@@ -253,16 +250,16 @@ export function HistoryPage() {
                           {isCompleted ? (
                             <Link
                               to={`/report/${encodeURIComponent(item.scan_id)}`}
-                              className="rounded-md border border-[#2B3342] bg-[#11151D] px-2.5 py-1 text-xs font-medium text-[#F3F4F6] hover:border-[#8B5CF6] transition-colors"
+                              className="platinum-outline rounded-md px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors"
                             >
                               View Report
                             </Link>
                           ) : (
                             <Link
                               to={`/scan?scanId=${encodeURIComponent(item.scan_id)}`}
-                              className="rounded-md border border-[#2B3342] bg-[#11151D] px-2.5 py-1 text-xs font-medium text-[#A1A1AA] hover:text-[#F3F4F6]"
+                              className="rounded-md border border-[#2B3D54] bg-[#0F1722] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#B4B9C2] hover:text-[#EFECE4]"
                             >
-                              View Status
+                              Status
                             </Link>
                           )}
                           <button
@@ -270,7 +267,7 @@ export function HistoryPage() {
                             onClick={() => handleDelete(item.scan_id)}
                             disabled={deletingId === item.scan_id}
                             aria-label={`Delete scan ${item.scan_id}`}
-                            className="rounded-md border border-[#2B3342] bg-[#11151D] p-1.5 text-[#A1A1AA] hover:text-[#F87171] hover:border-[#F87171]/40 transition-colors cursor-pointer disabled:opacity-40"
+                            className="rounded-md border border-[#2B3D54] bg-[#0F1722] p-1.5 text-[#788290] hover:text-[#B86B5E] hover:border-[#B86B5E]/45 transition-colors cursor-pointer disabled:opacity-40"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>

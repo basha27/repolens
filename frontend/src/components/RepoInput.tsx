@@ -47,12 +47,12 @@ export function RepoInput({ onSubmit, isSubmitting = false, initialValue = '' }:
             placeholder="https://github.com/owner/repository"
             aria-invalid={Boolean(showError)}
             aria-describedby="repo-url-feedback"
-            className={`w-full rounded-xl border bg-[#11151D] px-4 py-3.5 font-mono text-sm text-[#F3F4F6] placeholder-[#A1A1AA]/60 transition-colors focus:outline-none focus:ring-2 ${
+            className={`w-full rounded-lg border bg-[#0F1722] px-4 py-3.5 font-mono text-sm text-[#EFECE4] placeholder-[#788290] transition-colors focus:outline-none focus:ring-2 ${
               showError
-                ? 'border-[#F87171] focus:ring-[#F87171]/40'
+                ? 'border-[#B86B5E] focus:ring-[#B86B5E]/30'
                 : validation.valid
-                  ? 'border-[#34D399]/70 focus:ring-[#34D399]/30'
-                  : 'border-[#2B3342] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/30'
+                  ? 'border-[#6E9E8B]/80 focus:ring-[#6E9E8B]/25'
+                  : 'border-[#2B3D54] focus:border-[#D6CEBC]/70 focus:ring-[#5B82A6]/25'
             }`}
           />
         </div>
@@ -60,7 +60,7 @@ export function RepoInput({ onSubmit, isSubmitting = false, initialValue = '' }:
         <button
           type="submit"
           disabled={!validation.valid || isSubmitting}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#8B5CF6] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#7C3AED] active:scale-[0.99] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0D12]"
+          className="platinum-cta inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.11em] transition-all duration-150 active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6CEBC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1018]"
         >
           {isSubmitting ? (
             <>
@@ -78,7 +78,7 @@ export function RepoInput({ onSubmit, isSubmitting = false, initialValue = '' }:
 
       <div id="repo-url-feedback" className="mt-2.5 min-h-[24px] flex items-center">
         {validation.valid && validation.owner && validation.repo && (
-          <div className="inline-flex items-center gap-2 rounded-md border border-[#34D399]/30 bg-[#34D399]/10 px-2.5 py-1 text-xs text-[#34D399]">
+          <div className="inline-flex items-center gap-2 rounded border border-[#6E9E8B]/45 bg-[#6E9E8B]/10 px-2.5 py-1 text-xs text-[#6E9E8B]">
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
             <GitBranch className="w-3.5 h-3.5 shrink-0 opacity-80" />
             <span className="font-mono font-medium">
@@ -87,7 +87,7 @@ export function RepoInput({ onSubmit, isSubmitting = false, initialValue = '' }:
           </div>
         )}
         {showError && (
-          <div className="inline-flex items-center gap-1.5 text-xs text-[#F87171]" role="alert">
+          <div className="inline-flex items-center gap-1.5 text-xs text-[#B86B5E]" role="alert">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{validation.error}</span>
           </div>

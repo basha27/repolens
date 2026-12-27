@@ -38,7 +38,6 @@ export function ScanPage() {
   const [retrying, setRetrying] = useState(false);
   const startedFromUrlRef = useRef<string | null>(null);
 
-  // Support deep-linking /scan?url=https://github.com/owner/repo
   useEffect(() => {
     if (scanIdParam || !urlParam) return;
     if (startedFromUrlRef.current === urlParam) return;
@@ -56,7 +55,6 @@ export function ScanPage() {
       });
   }, [scanIdParam, urlParam, setSearchParams]);
 
-  // Poll real backend scan status
   useEffect(() => {
     if (!scanIdParam) return;
 
@@ -124,14 +122,14 @@ export function ScanPage() {
   if (!scanIdParam && !urlParam) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-4">
-        <AlertCircle className="w-10 h-10 text-[#FBBF24] mx-auto" />
-        <h1 className="text-2xl font-bold text-[#F3F4F6]">No active scan specified</h1>
-        <p className="text-sm text-[#A1A1AA]">
+        <AlertCircle className="w-10 h-10 text-[#C5A059] mx-auto" />
+        <h1 className="text-2xl font-bold text-[#EFECE4]">No active scan specified</h1>
+        <p className="text-sm text-[#B4B9C2]">
           Enter a public GitHub repository URL on the home page to begin an analysis.
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#8B5CF6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#7C3AED]"
+          className="platinum-cta inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.1em]"
         >
           <Home className="w-4 h-4" />
           Return Home
@@ -155,29 +153,28 @@ export function ScanPage() {
       transition={{ duration: 0.25 }}
       className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8"
     >
-      <div className="rounded-2xl border border-[#2B3342] bg-[#171C27] p-6 sm:p-8 space-y-6">
-        {/* Repo header */}
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#2B3342] pb-5">
+      <div className="chronometer-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#2B3D54] pb-5">
           <div className="space-y-1.5 min-w-0">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#22D3EE]">
-              <GitBranch className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D6CEBC]">
+              <GitBranch className="w-3.5 h-3.5 text-[#5B82A6]" />
               <span>Repository Scan</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#F3F4F6] break-all">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#EFECE4] break-all">
               {scan ? `${scan.owner}/${scan.repo}` : 'Preparing repository scan...'}
             </h1>
             {scan && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#A1A1AA]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#788290]">
                 <a
                   href={scan.repository_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#22D3EE] font-mono break-all"
+                  className="inline-flex items-center gap-1 hover:text-[#D6CEBC] font-mono break-all"
                 >
                   {scan.repository_url}
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
-                <span className="inline-flex items-center gap-1 font-mono">
+                <span className="inline-flex items-center gap-1 font-mono tabular-nums">
                   <Clock className="w-3 h-3" />
                   Started: {new Date(scan.started_at).toLocaleTimeString()}
                 </span>
@@ -190,42 +187,41 @@ export function ScanPage() {
               <motion.span
                 initial={{ scale: 0.85, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#34D399]/40 bg-[#34D399]/10 px-3 py-1 text-xs font-semibold text-[#34D399]"
+                className="inline-flex items-center gap-1.5 rounded border border-[#6E9E8B]/45 bg-[#6E9E8B]/12 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] font-semibold text-[#6E9E8B]"
               >
-                <CheckCircle2 className="w-4 h-4" />
+                <CheckCircle2 className="w-3.5 h-3.5" />
                 Completed
               </motion.span>
             ) : isFailed ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F87171]/40 bg-[#F87171]/10 px-3 py-1 text-xs font-semibold text-[#F87171]">
-                <AlertCircle className="w-4 h-4" />
+              <span className="inline-flex items-center gap-1.5 rounded border border-[#B86B5E]/45 bg-[#B86B5E]/12 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] font-semibold text-[#B86B5E]">
+                <AlertCircle className="w-3.5 h-3.5" />
                 Failed
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/10 px-3 py-1 text-xs font-semibold text-[#8B5CF6]">
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <span className="inline-flex items-center gap-1.5 rounded border border-[#D6CEBC]/40 bg-[#1A283A] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] font-semibold text-[#D6CEBC]">
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#5B82A6]" />
                 {scan?.status === 'queued' ? 'Queued' : 'Scanning'}
               </span>
             )}
           </div>
         </div>
 
-        {/* Real stage-backed progress bar */}
         {!isFailed && (
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#F3F4F6] font-medium">
+              <span className="text-[#EFECE4] font-medium">
                 {isCompleted
                   ? 'Scan complete — opening report...'
                   : scan?.current_stage_label || 'Initializing scan...'}
               </span>
-              <span className="font-mono text-[#A1A1AA]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#788290] tabular-nums">
                 Stage {isCompleted ? totalStages : currentStageIdx} / {totalStages}
               </span>
             </div>
-            <div className="h-2 w-full rounded-full bg-[#202735] overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-[#1A283A] overflow-hidden border border-[#2B3D54]/70">
               <motion.div
                 className="h-full rounded-full"
-                style={{ backgroundColor: isCompleted ? '#34D399' : '#8B5CF6' }}
+                style={{ backgroundColor: isCompleted ? '#6E9E8B' : '#5B82A6' }}
                 initial={{ width: 0 }}
                 animate={{ width: `${progressPct}%` }}
                 transition={{ duration: 0.3 }}
@@ -234,18 +230,17 @@ export function ScanPage() {
           </div>
         )}
 
-        {/* Failure panel */}
         {isFailed ? (
-          <div className="rounded-xl border border-[#F87171]/40 bg-[#F87171]/10 p-5 space-y-4">
+          <div className="rounded-xl border border-[#B86B5E]/45 bg-[#B86B5E]/10 p-5 space-y-4">
             <div className="flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-[#F87171] shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-[#B86B5E] shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h2 className="text-base font-semibold text-[#F3F4F6]">Scan could not be completed</h2>
-                <p className="text-sm text-[#F3F4F6]/90 leading-relaxed">
+                <h2 className="text-base font-semibold text-[#EFECE4]">Scan could not be completed</h2>
+                <p className="text-sm text-[#B4B9C2] leading-relaxed">
                   {scan?.error_message || errorMessage}
                 </p>
                 {scan?.error_code && (
-                  <p className="font-mono text-xs text-[#A1A1AA] pt-1">
+                  <p className="font-mono text-xs text-[#788290] pt-1">
                     Error code: {scan.error_code}
                   </p>
                 )}
@@ -257,22 +252,21 @@ export function ScanPage() {
                 type="button"
                 onClick={handleRetry}
                 disabled={retrying}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#8B5CF6] px-4 py-2 text-sm font-medium text-white hover:bg-[#7C3AED] disabled:opacity-50 cursor-pointer"
+                className="platinum-cta inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] disabled:opacity-50 cursor-pointer"
               >
-                <RefreshCw className={`w-4 h-4 ${retrying ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${retrying ? 'animate-spin' : ''}`} />
                 Retry Scan
               </button>
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#2B3342] bg-[#11151D] px-4 py-2 text-sm font-medium text-[#F3F4F6] hover:bg-[#202735]"
+                className="platinum-outline inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-[0.1em]"
               >
-                <Home className="w-4 h-4" />
+                <Home className="w-3.5 h-3.5" />
                 Return Home
               </Link>
             </div>
           </div>
         ) : (
-          /* Stage checklist */
           <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {STAGES.map((stage, idx) => {
               const stageNum = idx + 1;
@@ -283,18 +277,18 @@ export function ScanPage() {
                   key={stage.key}
                   className={`flex items-center gap-3 rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${
                     done
-                      ? 'border-[#34D399]/30 bg-[#34D399]/5 text-[#F3F4F6]'
+                      ? 'border-[#6E9E8B]/35 bg-[#6E9E8B]/8 text-[#EFECE4]'
                       : active
-                        ? 'border-[#8B5CF6]/60 bg-[#8B5CF6]/10 text-[#F3F4F6]'
-                        : 'border-[#2B3342]/60 bg-[#11151D]/60 text-[#A1A1AA]'
+                        ? 'border-[#D6CEBC]/55 bg-[#1A283A] text-[#EFECE4]'
+                        : 'border-[#2B3D54]/70 bg-[#0F1722]/75 text-[#788290]'
                   }`}
                 >
                   {done ? (
-                    <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#6E9E8B] shrink-0" />
                   ) : active ? (
-                    <Loader2 className="w-4 h-4 text-[#8B5CF6] animate-spin shrink-0" />
+                    <Loader2 className="w-4 h-4 text-[#D6CEBC] animate-spin shrink-0" />
                   ) : (
-                    <span className="h-4 w-4 rounded-full border border-[#2B3342] shrink-0" />
+                    <span className="h-4 w-4 rounded-full border border-[#2B3D54] shrink-0" />
                   )}
                   <span className="truncate">{stage.label}</span>
                 </li>
