@@ -119,7 +119,7 @@ export function LandingPage() {
       transition={{ duration: 0.25 }}
     >
       {/* HERO */}
-      <section id="product" className="relative overflow-hidden border-b border-[#2B3D54]">
+      <section id="product" className="scroll-mt-24 relative overflow-hidden border-b border-[#2B3D54]">
         <div className="repolens-grid-bg absolute inset-0 opacity-55 pointer-events-none" />
         <div
           aria-hidden="true"
@@ -146,7 +146,7 @@ export function LandingPage() {
                 engineering practices in seconds.
               </p>
 
-              <div id="analyze" className="pt-2 space-y-3">
+              <div id="analyze" className="scroll-mt-24 pt-2 space-y-3">
                 <RepoInput onSubmit={handleAnalyze} isSubmitting={submitting} />
 
                 <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -231,7 +231,7 @@ export function LandingPage() {
       </section>
 
       {/* FEATURES */}
-      <section id="features" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section id="features" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3 mb-12">
           <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#D6CEBC]">
             Capabilities
@@ -251,9 +251,9 @@ export function LandingPage() {
             return (
               <div
                 key={feature.title}
-                className="chronometer-card group rounded-xl p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6CEBC]/50 hover:bg-[#1A283A]/75"
+                className="group rounded-xl border border-[#2B3D54] bg-[#131E2C] p-6 shadow-[inset_0_1px_0_rgba(214,206,188,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6CEBC] hover:shadow-[inset_0_1px_0_rgba(214,206,188,0.28),0_0_0_1px_rgba(214,206,188,0.25)]"
               >
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D6CEBC]/30 bg-[#0F1722] text-[#D6CEBC] group-hover:border-[#D6CEBC]/60 group-hover:text-[#EFECE4] transition-colors">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#2B3D54] bg-[#0F1722] text-[#D6CEBC] group-hover:border-[#D6CEBC]/75 group-hover:text-[#EFECE4] transition-colors">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="mt-4 text-base font-semibold text-[#EFECE4]">{feature.title}</h3>
@@ -267,7 +267,7 @@ export function LandingPage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section id="how-it-works" className="border-y border-[#2B3D54] bg-[#0F1722]/80">
+      <section id="how-it-works" className="scroll-mt-24 border-y border-[#2B3D54] bg-[#0F1722]/80">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3 mb-12">
             <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B82A6]">
