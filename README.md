@@ -9,10 +9,15 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8B5CF6.svg" alt="MIT License" /></a>
+  <a href="https://repolens-app.netlify.app"><img src="https://img.shields.io/badge/Live%20Demo-repolens--app.netlify.app-8B5CF6.svg" alt="Live Demo" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34D399.svg" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-22D3EE.svg" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/react-19%20%2B%20TypeScript-34D399.svg" alt="React 19 + TypeScript" />
   <img src="https://img.shields.io/badge/rules-26%20checks-FBBF24.svg" alt="26 Rules" />
+</p>
+
+<p align="center">
+  <strong>Live Application:</strong> <a href="https://repolens-app.netlify.app">https://repolens-app.netlify.app</a>
 </p>
 
 ---
