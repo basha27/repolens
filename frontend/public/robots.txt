@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://repolens-app.netlify.app/sitemap.xml
